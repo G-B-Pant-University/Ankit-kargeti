@@ -1,0 +1,90 @@
+
+public class User {
+    public static void main(String[] args) {
+        
+        
+        Employee s1=new Employee(1,"Ankit","MCA");
+        System.out.println(s1.Name);
+        s1.EmpInfo();
+        System.out.println(s1.calculateSalary());
+
+        FulltimeEmp s2 = new FulltimeEmp(2,"Om", "MCA", 50000, 2000);
+        s2.EmpInfo();
+
+        ParttimeEmp s3 = new ParttimeEmp(3,"Anii", "MCA", 70, 100);
+
+        s3.EmpInfo();
+
+    }
+}
+
+class Employee{
+    int EmpId;
+    String Name;
+    String Department;
+    double Salary;
+
+
+    Employee(int  EmpId,String Name,String Department){
+        this.EmpId = EmpId;
+        this.Name = Name;
+        this.Department= Department;
+        
+    }
+     void EmpInfo(){
+        System.out.println("Employee details : "+ this.EmpId +" "+ this.Name + " "+this.Department);
+    }
+
+    
+    
+     double calculateSalary(){
+        return Salary;
+ 
+    }
+}
+
+
+
+
+class  FulltimeEmp extends Employee{
+    double basicSalary;
+    double bonus;
+    FulltimeEmp(int EmpId, String Name, String Department,double basicSalary, double bonus){
+        super(EmpId, Name, Department);
+        this.basicSalary=basicSalary;
+        this.bonus=bonus;
+    }
+
+    @Override
+    
+     
+    double calculateSalary(){
+        return basicSalary+bonus;
+    }
+    @Override
+    void EmpInfo(){
+        Salary=calculateSalary();
+         System.out.println("Employee details : "+ this.EmpId +" "+ this.Name + " "+this.Department +" " + this.Salary  );
+    }
+
+}
+class ParttimeEmp extends Employee{
+    int hours_worked;
+    float hourly_Rate;
+    ParttimeEmp(int EmpId,String Name ,String Department,int hours_worked, float hourly_Rate ){
+        super(EmpId, Name, Department);
+        this.hours_worked = hours_worked;
+        this.hourly_Rate = hourly_Rate;
+    }
+    @Override
+    double calculateSalary(){
+        return hours_worked*hourly_Rate;
+    }
+    @Override
+    void EmpInfo(){
+         Salary=calculateSalary();
+         System.out.println("Employee details : "+ this.EmpId +" "+ this.Name + " "+this.Department +" " + this.Salary  );
+    }
+
+    
+}
